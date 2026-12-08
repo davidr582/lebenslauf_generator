@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lebenslauf Studio</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#233835;background:#f3f5f2;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d49b44;outline-offset:3px}button{border:1px solid #cad4ce;background:white;border-radius:8px;padding:11px 17px;color:#234a40;font-weight:600}button:hover{background:#eaf0ec}button:disabled{opacity:.4;cursor:default}.primary{background:#245a49;color:white;border-color:#245a49}.primary:hover{background:#193f33}.quiet{background:transparent;border-color:transparent}
+header{padding:22px 4%;border-bottom:1px solid #dce3dc;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:20px;font-weight:750;letter-spacing:-.7px}.brand span{display:inline-grid;place-items:center;background:#245a49;color:white;border-radius:8px;width:32px;height:36px;margin-right:10px;font-size:20px}.badge{font-size:12px;color:#63766d}
+.intro{padding:32px 4% 24px;display:flex;align-items:end;justify-content:space-between;gap:20px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:#5a7765;text-transform:uppercase}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1.3px;margin:8px 0 10px}p{line-height:1.6}.intro p{margin:0;color:#6c7c73;font-size:14px}
+.workspace{display:grid;grid-template-columns:minmax(340px,.9fr) minmax(400px,1.1fr);gap:32px;padding:0 4% 40px;align-items:start}.editor{background:#fff;border:1px solid #dce3dc;border-radius:14px;overflow:hidden}.steps{display:flex;gap:6px;padding:20px 24px;border-bottom:1px solid #e4e9e4;flex-wrap:wrap}.step{padding:8px 10px;font-size:12px;border-color:transparent;background:#f3f5f2}.step[aria-current=step]{background:#245a49;color:white}.form-body{padding:28px}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.section-head h2{font-size:22px;letter-spacing:-.6px;margin:0}.counter{font-size:12px;color:#708278}.hint{font-size:13px;color:#708278;margin:10px 0 24px}.small-hint{font-size:12px;color:#708278;margin:0;line-height:1.5}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.field{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600;color:#465e52}.wide{grid-column:1/-1}input,textarea,select{min-width:0;width:100%;border:1px solid #d6ded7;border-radius:7px;padding:11px 12px;color:#243e33;background:#fff;font-size:14px}input::placeholder,textarea::placeholder{color:#9aa69e}textarea{resize:vertical;min-height:100px;line-height:1.5}input[type=range]{padding:0;border:0;height:24px;background:transparent;accent-color:#245a49}.range-label{display:flex;justify-content:space-between;gap:10px}.range-label output{font-weight:700;color:#245a49}.check{display:flex;gap:9px;align-items:center;font-size:13px;color:#465e52}.check input{width:auto;margin:0}
+.entry{padding:20px;background:#f8faf7;border:1px solid #e0e7df;border-radius:10px;margin-bottom:16px}.entry-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.entry-head h3{font-size:14px;margin:0}.remove{padding:6px 9px;color:#985047;font-size:12px}.add{width:100%;border-style:dashed;background:#fafcf9;margin-top:4px}
+.photo-box{display:flex;gap:18px;align-items:flex-start;padding:16px;border:1px solid #e0e7df;border-radius:10px;background:#f8faf7}.photo-thumb{width:84px;aspect-ratio:7/9;object-fit:cover;border-radius:6px;flex:none;background:#e6ebe5}.photo-thumb.shape-square{border-radius:0}.photo-thumb.shape-round{border-radius:50%;aspect-ratio:1}.photo-thumb.empty{display:grid;place-items:center;color:#8b9a90;font-size:12px;border:1px dashed #c3cec6}.photo-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.photo-actions{display:flex;align-items:center;gap:8px}.photo-actions input{padding:8px;font-size:12px}.photo-actions button{padding:8px 12px;font-size:12px}.fields.compact{gap:12px;margin-top:4px}
+.segmented{border:0;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:6px}.segmented legend{font-size:12px;font-weight:600;color:#465e52;margin-bottom:8px;padding:0}.segmented label{position:relative}.segmented input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.segmented span{display:block;padding:9px 13px;border:1px solid #cad4ce;border-radius:8px;font-size:13px;font-weight:600;color:#234a40;background:#fff}.segmented input:checked+span{background:#245a49;color:#fff;border-color:#245a49}.segmented input:focus-visible+span{outline:3px solid #d49b44;outline-offset:2px}
+.sig-panel{margin:22px 0;display:flex;flex-direction:column;gap:12px}.sig-pad{display:block;width:100%;height:auto;aspect-ratio:1000/320;border:1px dashed #b9c6bd;border-radius:10px;background:#fff linear-gradient(transparent 73%,#d5ddd7 73%,#d5ddd7 calc(73% + 1px),transparent calc(73% + 1px));touch-action:none;cursor:crosshair}.row-actions{display:flex;gap:8px;flex-wrap:wrap}.row-actions button{padding:8px 13px;font-size:13px}.checker{background:repeating-conic-gradient(#eef1ee 0 25%,#fff 0 50%) 0 0/16px 16px;border:1px solid #e0e7df;border-radius:10px;padding:14px;min-height:90px;display:grid;place-items:center;color:#8b9a90;font-size:12px}.checker img{max-width:100%;max-height:120px}
+.font-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.font-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;text-align:left;font-weight:400;min-width:0}.font-card[aria-pressed=true]{border-color:#245a49;box-shadow:0 0 0 2px #245a49;background:#f4f8f5}.font-sample{font-size:30px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.font-name{font-size:11px;color:#708278}
+.presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px;font-size:12px;font-weight:600;color:#465e52}.presets button{padding:8px 14px;font-size:13px}.page-count{margin:22px 0 0;padding:12px 14px;background:#edf4ee;border-radius:8px;font-size:13px}
+.navigation{border-top:1px solid #e4e9e4;padding:20px 28px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.nav-right{display:flex;gap:5px}.storage{padding:18px 28px;background:#fafbf8;border-top:1px solid #e4e9e4;font-size:12px;color:#6c7c73}.storage label{display:flex;gap:9px;align-items:center}.storage input{width:auto}.storage button{padding:6px 0;font-size:11px;margin-top:8px}
+.preview{position:sticky;top:16px}.preview-top{display:flex;align-items:center;justify-content:space-between;padding:0 0 14px;gap:10px}.preview-top h2{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;margin:0}.preview-top span{color:#849187;font-size:12px}.paper-wrap{background:#e6ebe5;border-radius:12px;padding:24px;overflow:hidden}.paper-scaler{margin:0 auto}
+.paper{position:relative;transform-origin:0 0;width:210mm;min-height:297mm;padding:18mm;background:#fff;box-shadow:0 8px 24px #20342b14;color:#263b34;font-family:Arial,Helvetica,sans-serif;font-size:calc(var(--fs,10.5)*1pt);line-height:var(--lh,1.5);overflow-wrap:anywhere}
+.cv-header{border-bottom:2px solid var(--accent,#245a49);padding-bottom:calc(6mm*var(--sp,1));margin-bottom:calc(4mm*var(--sp,1));display:flex;gap:7mm;align-items:flex-start;break-inside:avoid}.cv-header>div{flex:1;min-width:0}.cv-header.photo-left .cv-photo{order:-1}.cv-kicker{text-transform:uppercase;letter-spacing:.18em;color:var(--accent,#245a49);font-size:.78em;font-weight:bold}.cv-name{font-size:2.5em;line-height:1.15;letter-spacing:-.02em;margin:.3em 0 .2em;color:var(--accent,#245a49)}.cv-role{font-size:1.25em;line-height:1.3;margin-bottom:.6em}.cv-contact{font-size:.88em;color:#607069}.cv-photo{width:calc(var(--photo-w,30)*1mm);aspect-ratio:7/9;height:auto;object-fit:cover;border-radius:1.5mm;flex:none}.cv-photo.shape-square{border-radius:0}.cv-photo.shape-round{border-radius:50%;aspect-ratio:1}
+.cv-section{margin-top:calc(5mm*var(--sp,1))}.cv-section h2{text-transform:uppercase;letter-spacing:.16em;font-size:.88em;line-height:1.3;color:var(--accent,#245a49);border-bottom:1px solid #dde4df;padding-bottom:1.6mm;margin:0 0 calc(3.2mm*var(--sp,1));break-after:avoid}.cv-entry{display:grid;grid-template-columns:28mm 1fr;gap:4mm;margin-bottom:calc(3mm*var(--sp,1));break-inside:avoid}.cv-date{font-size:.85em;color:#6f7e76;padding-top:.15em}.cv-entry h3{font-size:1em;line-height:inherit;margin:0 0 .15em}.cv-org{color:#63766b}.cv-text{white-space:pre-line;margin:calc(1.5mm*var(--sp,1)) 0 0}.cv-list{white-space:pre-line}.placeholder{color:#97a49b}
+.cv-signature{margin-top:calc(9mm*var(--sp,1));break-inside:avoid;page-break-inside:avoid}.cv-sig-place{margin-bottom:2mm}.cv-sig-box{min-height:14mm;display:flex;align-items:flex-end}.cv-sig-img{display:block;width:calc(var(--sig-w,50)*1mm);max-width:100%;max-height:26mm;object-fit:contain;object-position:left bottom;margin:0 0 -1mm 2mm}.cv-signature-line{width:max(65mm,calc(var(--sig-w,50)*1mm + 5mm));max-width:100%;border-top:1px solid #607069;padding-top:1.5mm;font-size:.85em;color:#607069}
+.page-marker{position:absolute;left:0;right:0;border-top:2px dashed #d49b44;pointer-events:none}.page-marker span{position:absolute;right:5mm;top:-3.4mm;background:#d49b44;color:#fff;font:600 8pt Arial,sans-serif;padding:.6mm 2.4mm;border-radius:2mm}
+.preview-note{text-align:center;color:#75867a;font-size:12px;margin:14px 0}.export-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.finish-card{background:#edf4ee;padding:20px;border-radius:10px;line-height:1.7;font-size:14px}.status{font-size:12px;color:#5c7465;min-height:18px;margin-top:6px}footer{text-align:center;padding:0 20px 24px;color:#7a897e;font-size:12px}
+@media(min-width:1400px){.workspace,.intro{max-width:1500px;margin:auto}}@media(max-width:900px){.workspace{grid-template-columns:1fr}.preview{position:static;max-width:760px;width:100%;margin:auto}.intro{align-items:start;flex-direction:column}}@media(max-width:500px){header{padding:16px}.badge{display:none}.fields{grid-template-columns:1fr}.form-body{padding:20px}.steps{padding:14px}.paper-wrap{padding:10px}.navigation{padding:16px}.photo-box{flex-direction:column}}
+@page{size:A4;margin:18mm}@media print{:root,body{background:white!important}.app-header,.intro,.editor,.preview-top,.preview-note,footer,.export-bar,.page-marker{display:none!important}.workspace{display:block;padding:0;margin:0}.preview{position:static;max-width:none}.paper-wrap{padding:0;background:none;overflow:visible;border-radius:0}.paper-scaler{width:auto!important;height:auto!important}.paper{transform:none!important;width:auto;min-height:0;padding:0;margin:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="app-header"><div class="brand"><span>≡</span>Lebenslauf Studio</div><div class="badge">Lokal. Privat. Ganz ohne Anmeldung.</div></header>
+<div class="intro"><div><div class="eyebrow">Dein nächster Schritt beginnt hier</div><h1>Deine Geschichte. Klar auf den Punkt.</h1><p>Erstelle deinen Lebenslauf Schritt für Schritt. Jede Angabe ist freiwillig.</p></div><button id="top-print">Als PDF speichern ↗</button></div>
+<main class="workspace"><section class="editor" aria-label="Lebenslauf bearbeiten"><nav class="steps" aria-label="Eingabeschritte" id="steps"></nav><div class="form-body" id="form"></div><div class="navigation"><button id="back">← Zurück</button><div class="nav-right"><button class="quiet" id="skip">Überspringen</button><button class="primary" id="next">Weiter →</button></div></div><div class="storage"><label><input type="checkbox" id="remember">Entwurf auf diesem Gerät speichern</label><div id="save-status" class="status" role="status">Deine Daten werden nicht an einen Server gesendet.</div><button class="quiet" id="reset">Alle Angaben zurücksetzen</button></div></section><section class="preview" aria-label="Vorschau"><div class="preview-top"><h2>Dein Lebenslauf</h2><span>Live-Vorschau · A4 · <span id="page-info">ca. 1 Seite</span></span></div><div class="paper-wrap" id="paper-wrap"><div class="paper-scaler" id="paper-scaler"><article class="paper" id="resume"></article></div></div><p class="preview-note">Leere Felder erscheinen nicht im Export. Gestrichelte Linien zeigen, wo ungefähr eine neue Seite beginnt.</p></section></main>
+<footer>Mit Sorgfalt gestaltet. Für das, was als Nächstes kommt.</footer>
+<script>
+'use strict';
+const KEY='lebenslauf-studio-v1';
+const titles=['Persönliches','Erfahrung','Ausbildung','Kenntnisse','Unterschrift','Layout','Export'];
+const STEP={signature:4,layout:5,export:6},LAST=titles.length-1;
+const hints=['Beginne mit deinen Kontaktdaten. Foto und persönliche Details sind optional.','Füge deine Stationen hinzu – die neueste am besten zuerst.','Studium, Ausbildung oder Schule: Wähle, was für dich relevant ist.','Zeige, was du mitbringst. Leere Bereiche werden ausgeblendet.','Unterschreibe direkt hier: selbst zeichnen, ein Bild deiner Unterschrift hochladen oder einen Schriftzug auswählen.','Bestimme, wie viel auf eine Seite passt. Die gestrichelten Linien in der Vorschau zeigen, wo ungefähr eine neue Seite beginnt.','Prüfe deine Angaben in der Vorschau und wähle dein Ausgabeformat.'];
+const LAYOUT_DEFAULT={fontSize:10.5,lineHeight:1.5,spacing:1,photoSize:30,photoShape:'rounded',photoPosition:'right'};
+const PRESETS={compact:{fontSize:9.5,lineHeight:1.3,spacing:.7},standard:{fontSize:10.5,lineHeight:1.5,spacing:1},airy:{fontSize:11,lineHeight:1.7,spacing:1.3}};
+const LIMITS={fontSize:[9,13],lineHeight:[1,2],spacing:[.4,2],photoSize:[20,45],size:[25,80]};
+const INKS={'#1d3a8f':'Blau (Kugelschreiber)','#14214d':'Dunkelblau','#1a1a1a':'Schwarz'};
+const SIG_DEFAULT={mode:'line',place:'',date:'',showPlaceDate:true,showName:true,color:'#1d3a8f',size:50,drawn:'',uploadRaw:'',uploaded:'',removeBg:true,recolor:false,font:'',text:''};
+const SIG_MODES=[['none','Keine'],['line','Leere Linie'],['draw','Zeichnen'],['upload','Bild hochladen'],['type','Schriftzug']];
+// Handwriting fonts that ship with Windows, macOS or Office. Only installed ones are offered.
+const SCRIPT_FONTS=['Segoe Script','Lucida Handwriting','Ink Free','Brush Script MT','Freestyle Script','Mistral','Vladimir Script','Edwardian Script ITC','Kunstler Script','French Script MT','Palace Script MT','Monotype Corsiva','Gabriola','Snell Roundhand','Apple Chancery','Bradley Hand','Savoye LET','Zapfino','Noteworthy','Dancing Script','Great Vibes','Allura','Satisfy','Caveat'];
+const IMAGE_TYPES=['image/png','image/jpeg','image/webp'];
+const fresh=()=>({personal:{},experience:[],education:[],skills:{},accent:'#245a49',photo:'',layout:{...LAYOUT_DEFAULT},signature:{...SIG_DEFAULT}});
+let data=fresh(),step=0,remember=false,pageCount=1,fontsFound=null;
+const pad={strokes:[],base:null,canvas:null};
+const typedCache=new Map();
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const de=v=>String(v).replace('.',',');
+const clamp=(v,[min,max],fallback)=>{const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;};
+const FMT={fontSize:v=>`${de(v)} pt`,lineHeight:v=>de(Number(v).toFixed(2)),spacing:v=>`${Math.round(v*100)} %`,photoSize:v=>`${v} mm`,size:v=>`${v} mm`};
+
+/* ---------- Form helpers ---------- */
+function field(group,key,label,placeholder='',wide=false,type='text',index=null){const value=index===null?data[group][key]:data[group][index][key];const attrs=`data-group="${group}" data-key="${key}" ${index===null?'':`data-index="${index}"`} id="f-${group}-${index??''}-${key}"`;return `<label class="field ${wide?'wide':''}" for="f-${group}-${index??''}-${key}">${label}${type==='textarea'?`<textarea ${attrs} placeholder="${esc(placeholder)}">${esc(value)}</textarea>`:`<input ${attrs} type="${type}" value="${esc(value)}" placeholder="${esc(placeholder)}">`}</label>`;}
+const opt=(store,key)=>`data-store="${store}" data-opt="${key}"`;
+function optInput(store,key,label,placeholder='',type='text',wide=false){return `<label class="field ${wide?'wide':''}" for="i-${key}">${label}<input id="i-${key}" type="${type}" ${opt(store,key)} value="${esc(data[store][key])}" placeholder="${esc(placeholder)}"></label>`;}
+function optCheck(store,key,label){return `<label class="check wide" for="c-${key}"><input type="checkbox" id="c-${key}" ${opt(store,key)} ${data[store][key]?'checked':''}>${label}</label>`;}
+function optSelect(store,key,label,options,wide=false){return `<label class="field ${wide?'wide':''}" for="s-${key}">${label}<select id="s-${key}" ${opt(store,key)}>${Object.entries(options).map(([v,l])=>`<option value="${esc(v)}" ${data[store][key]===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;}
+function optRange(store,key,label,stepValue,wide=true){const v=data[store][key];const [min,max]=LIMITS[key];return `<label class="field ${wide?'wide':''}" for="r-${key}"><span class="range-label">${label}<output id="o-${key}" for="r-${key}">${FMT[key](v)}</output></span><input type="range" id="r-${key}" ${opt(store,key)} min="${min}" max="${max}" step="${stepValue}" value="${v}"></label>`;}
+
+function photoBlock(){const L=data.layout;return `<div class="photo-box wide">${data.photo?`<img class="photo-thumb shape-${L.photoShape}" src="${esc(data.photo)}" alt="Vorschau des Bewerbungsfotos">`:'<div class="photo-thumb empty" aria-hidden="true">Foto</div>'}<div class="photo-side"><label class="field" for="photo">Bewerbungsfoto (optional)</label><div class="photo-actions"><input id="photo" type="file" accept="image/png,image/jpeg,image/webp">${data.photo?'<button type="button" id="remove-photo">Entfernen</button>':''}</div><div class="status" id="photo-status" role="status"></div>${data.photo?`<div class="fields compact">${optRange('layout','photoSize','Größe',1)}${optSelect('layout','photoShape','Form',{square:'Eckig',rounded:'Abgerundet',round:'Rund'})}${optSelect('layout','photoPosition','Position',{right:'Rechts',left:'Links'})}</div>`:'<p class="small-hint">PNG, JPG oder WebP bis 10 MB. Das Bild wird nur lokal verkleinert und eingebettet.</p>'}</div></div>`;}
+
+function signatureForm(){
+ const s=data.signature;
+ let html=`<fieldset class="segmented"><legend>Art der Unterschrift</legend>${SIG_MODES.map(([v,l])=>`<label><input type="radio" name="sig-mode" id="sig-mode-${v}" ${opt('signature','mode')} value="${v}" ${s.mode===v?'checked':''}><span>${l}</span></label>`).join('')}</fieldset>`;
+ if(s.mode==='none')return html+'<p class="hint">Der Unterschriftsbereich wird im Lebenslauf ausgeblendet.</p>';
+ if(s.mode==='line')html+='<p class="hint" style="margin-top:0">Im Lebenslauf erscheint eine Linie, auf der du nach dem Ausdrucken von Hand unterschreibst.</p>';
+ if(s.mode==='draw')html+=`<div class="sig-panel"><canvas id="sig-pad" class="sig-pad" width="1000" height="320" aria-label="Unterschriftsfeld"></canvas><div class="row-actions"><button type="button" id="sig-undo">↶ Rückgängig</button><button type="button" id="sig-clear">Löschen</button></div><p class="small-hint">Mit Maus, Finger oder Stift auf der Linie unterschreiben. Ohne Maus oder Touch kannst du stattdessen ein Bild hochladen oder einen Schriftzug wählen.</p></div>`;
+ if(s.mode==='upload')html+=`<div class="sig-panel"><label class="field" for="sig-file">Bild deiner Unterschrift (Foto oder Scan)<div class="photo-actions"><input id="sig-file" type="file" accept="image/png,image/jpeg,image/webp">${s.uploadRaw?'<button type="button" id="sig-remove-upload">Entfernen</button>':''}</div></label><div class="status" id="sig-status" role="status"></div><div class="checker">${s.uploaded?`<img src="${esc(s.uploaded)}" alt="Hochgeladene Unterschrift">`:'Noch kein Bild ausgewählt'}</div>${optCheck('signature','removeBg','Weißen Hintergrund entfernen')}${optCheck('signature','recolor','In Tintenfarbe einfärben')}<p class="small-hint">Tipp: Mit dunklem Stift auf weißem Papier unterschreiben und bei gutem Licht ohne Schatten fotografieren.</p></div>`;
+ if(s.mode==='type'){const text=signatureText();html+=`<div class="sig-panel">${optInput('signature','text','Schriftzug (leer = Name aus Schritt 1)',data.personal.name||'z. B. Alex Müller')}<div class="font-grid" role="group" aria-label="Schriftzug auswählen">${scriptFonts().map(f=>`<button type="button" class="font-card" data-font="${esc(f)}" aria-pressed="${s.font===f}"><span class="font-sample" style="font-family:${esc(fontStack(f))};color:${s.color}">${esc(text||'Dein Name')}</span><span class="font-name">${f==='cursive'?'Browser-Standard':esc(f)}</span></button>`).join('')}</div><p class="small-hint">Angeboten werden die Handschrift-Schriften, die auf diesem Gerät installiert sind. Der Schriftzug wird als Bild eingebettet und sieht deshalb auf jedem Gerät gleich aus.</p></div>`;}
+ if(s.mode!=='line')html+=`<div class="fields" style="margin-bottom:22px">${optSelect('signature','color','Tintenfarbe',INKS)}${optRange('signature','size','Größe der Unterschrift',1,false)}</div>`;
+ html+=`<div class="fields">${optInput('signature','place','Ort','z. B. Berlin')}${optInput('signature','date','Datum (leer = heute)','','date')}${optCheck('signature','showPlaceDate','Ort und Datum über der Unterschrift anzeigen')}${optCheck('signature','showName','Namen unter der Linie anzeigen')}</div>`;
+ return html;
+}
+
+function layoutForm(){return `<div class="presets" role="group" aria-label="Schnellauswahl">Schnellauswahl:${Object.entries({compact:'Kompakt',standard:'Standard',airy:'Großzügig'}).map(([k,l])=>`<button type="button" data-preset="${k}">${l}</button>`).join('')}</div><div class="fields">${optRange('layout','fontSize','Schriftgröße',.5)}${optRange('layout','lineHeight','Zeilenabstand',.05)}${optRange('layout','spacing','Abstand zwischen Abschnitten und Stationen',.05)}<label class="field wide" for="accent">Akzentfarbe<select id="accent"><option value="#245a49">Waldgrün</option><option value="#254b75">Marineblau</option><option value="#633e55">Bordeaux</option><option value="#333333">Graphit</option></select></label></div><p class="page-count" id="layout-pages" role="status"></p>`;}
+
+function renderForm(){
+ $('steps').innerHTML=titles.map((t,i)=>`<button class="step" data-step="${i}" ${i===step?'aria-current="step"':''}>${i+1}. ${t}</button>`).join('');
+ let content='';
+ if(step===0)content=`<div class="fields">${photoBlock()}${field('personal','name','Vor- und Nachname','z. B. Alex Müller',true)}${field('personal','role','Berufsbezeichnung / Wunschposition','z. B. Projektmanager:in',true)}${field('personal','email','E-Mail','alex@beispiel.de',false,'email')}${field('personal','phone','Telefon','+49 170 1234567',false,'tel')}${field('personal','address','Adresse / Wohnort','Musterstraße 12, 10115 Berlin',true)}${field('personal','website','Website / LinkedIn','linkedin.com/in/dein-profil',true)}${field('personal','birth','Geburtsdatum','',false,'date')}${field('personal','nationality','Staatsangehörigkeit','z. B. deutsch')}${field('personal','profile','Kurzprofil','Was zeichnet dich aus? Zwei bis drei Sätze über deine Erfahrung und Stärken.',true,'textarea')}</div>`;
+ if(step===1||step===2){const group=step===1?'experience':'education';content=data[group].map((entry,i)=>`<div class="entry"><div class="entry-head"><h3>${step===1?'Berufliche Station':'Ausbildungsstation'} ${i+1}</h3><button class="remove" data-remove="${group}" data-index="${i}" aria-label="Station ${i+1} entfernen">Entfernen</button></div><div class="fields">${field(group,'title',step===1?'Position':'Abschluss / Ausbildung',step===1?'z. B. Produktmanager:in':'z. B. B.Sc. Informatik',true,'text',i)}${field(group,'organization',step===1?'Unternehmen und Ort':'Institution und Ort','',true,'text',i)}${field(group,'start','Von','',false,'month',i)}${field(group,'end','Bis (leer = heute)','',false,'month',i)}${field(group,'description',step===1?'Aufgaben und Erfolge':'Schwerpunkte und Erfolge','Eine neue Zeile je Punkt',true,'textarea',i)}</div></div>`).join('')+`<button class="add" data-add="${group}">+ ${step===1?'Berufliche Station':'Ausbildung'} hinzufügen</button>`;}
+ if(step===3)content=`<div class="fields">${field('skills','technical','Fachliche Kenntnisse','z. B. Projektmanagement · Excel · Python',true,'textarea')}${field('skills','languages','Sprachen und Niveau','z. B. Deutsch – Muttersprache\nEnglisch – C1',true,'textarea')}${field('skills','certificates','Zertifikate und Weiterbildungen','z. B. Scrum Master, 2025',true,'textarea')}${field('skills','interests','Interessen und Engagement','z. B. Ehrenamt im Sportverein',true,'textarea')}${field('skills','other','Weitere Angaben','z. B. Führerschein, Publikationen oder Projekte',true,'textarea')}</div>`;
+ if(step===STEP.signature)content=signatureForm();
+ if(step===STEP.layout)content=layoutForm();
+ if(step===STEP.export)content=`<div class="finish-card"><strong>Bereit für deine nächste Bewerbung.</strong><br>Lade deinen Lebenslauf als eigenständige HTML-Datei herunter oder speichere ihn direkt als PDF. Im Druckdialog „Als PDF speichern“ wählen, Papierformat A4 einstellen und Kopf- und Fußzeilen ausschalten.</div><div class="export-actions"><button class="primary" id="download">HTML herunterladen ↓</button><button id="print">Als PDF speichern ↗</button></div><p class="hint">Die HTML-Datei enthält deinen Lebenslauf und eine PDF-Druckfunktion. Du kannst sie auch offline öffnen.</p>`;
+ $('form').innerHTML=`<div class="section-head"><h2>${titles[step]}</h2><span class="counter">${step+1} von ${titles.length}</span></div><p class="hint">${hints[step]}</p>${content}`;
+ $('back').disabled=step===0;$('next').hidden=step===LAST;$('skip').hidden=step===LAST;
+ if(step===STEP.layout)$('accent').value=data.accent;
+ if(step===STEP.signature&&data.signature.mode==='draw')initPad();
+ showPageInfo();
+}
+function rerender(selector){renderForm();if(selector)$('form').querySelector(selector)?.focus();}
+
+/* ---------- Image helpers ---------- */
+const readFile=file=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});
+async function loadImage(src){const img=new Image();img.src=src;await img.decode();return img;}
+function scaledCanvas(img,max,background=null){const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=c.getContext('2d');if(background){ctx.fillStyle=background;ctx.fillRect(0,0,c.width,c.height);}ctx.drawImage(img,0,0,c.width,c.height);return c;}
+const hexRgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+const lum=(d,i)=>Math.round(.299*d[i]+.587*d[i+1]+.114*d[i+2]);
+// Crops a canvas to its visible ink. Optionally turns a light paper background transparent and recolors the ink.
+function trimCanvas(src,{removeBg=false,color=null}={}){
+ const w=src.width,h=src.height;if(!w||!h)return '';
+ const img=src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h),d=img.data;
+ let bg=255,hi=0,lo=0;
+ if(removeBg){const hist=new Uint32Array(256);let opaque=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){hist[lum(d,i)]++;opaque++;}
+  if(opaque>w*h*.8){let acc=0;for(let v=0;v<256;v++){acc+=hist[v];if(acc>=opaque*.6){bg=v;break;}}hi=bg-25;lo=Math.max(0,hi-110);if(hi<=lo)removeBg=false;}else removeBg=false;}
+ const rgb=color?hexRgb(color):null;let minX=w,minY=h,maxX=-1,maxY=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;let a=d[i+3];
+  if(removeBg&&a){const k=Math.min(1,Math.max(0,(hi-lum(d,i))/(hi-lo)));a=Math.round(a*k);if(k>0&&!rgb)for(let c=0;c<3;c++)d[i+c]=Math.max(0,Math.min(255,Math.round((d[i+c]-bg*(1-k))/k)));d[i+3]=a;}
+  if(rgb){d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];}
+  if(a>24){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}}
+ if(maxX<0)return '';
+ const margin=6,bw=maxX-minX+1,bh=maxY-minY+1,out=document.createElement('canvas');out.width=bw+margin*2;out.height=bh+margin*2;out.getContext('2d').putImageData(img,margin-minX,margin-minY,minX,minY,bw,bh);return out.toDataURL('image/png');
+}
+
+/* ---------- Signature ---------- */
+function scriptFonts(){if(fontsFound)return fontsFound;const ctx=document.createElement('canvas').getContext('2d');const sample='Unterschrift Wyg 0123';const generic=['monospace','serif','sans-serif'];const base=generic.map(g=>{ctx.font=`40px ${g}`;return ctx.measureText(sample).width;});fontsFound=SCRIPT_FONTS.filter(name=>generic.every((g,i)=>{ctx.font=`40px "${name}", ${g}`;return ctx.measureText(sample).width!==base[i];}));fontsFound.push('cursive');return fontsFound;}
+const fontStack=f=>f==='cursive'?'cursive':`"${f}", cursive`;
+const signatureText=()=>(data.signature.text.trim()||data.personal.name?.trim()||'');
+function typedSignature(){const s=data.signature,text=signatureText();if(!text||!s.font)return '';const key=[text,s.font,s.color].join('|');if(typedCache.has(key))return typedCache.get(key);const px=110,font=`${px}px ${fontStack(s.font)}`;const c=document.createElement('canvas');const ctx=c.getContext('2d');ctx.font=font;c.width=Math.min(4000,Math.ceil(ctx.measureText(text).width+px*1.5));c.height=Math.round(px*2.2);ctx.font=font;ctx.fillStyle=s.color;ctx.textBaseline='alphabetic';ctx.fillText(text,px*.6,px*1.45);const url=trimCanvas(c);if(typedCache.size>50)typedCache.clear();typedCache.set(key,url);return url;}
+function signatureImage(){const s=data.signature;return s.mode==='draw'?s.drawn:s.mode==='upload'?s.uploaded:s.mode==='type'?typedSignature():'';}
+async function processUpload(){const s=data.signature;if(!s.uploadRaw){s.uploaded='';return;}const img=await loadImage(s.uploadRaw);s.uploaded=trimCanvas(scaledCanvas(img,1200),{removeBg:s.removeBg,color:s.recolor?s.color:null});}
+
+const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+function redrawPad(){const c=pad.canvas;if(!c?.isConnected)return;const ctx=c.getContext('2d');ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,c.width,c.height);
+ if(pad.base){const b=pad.base,scale=Math.min(1,(c.width-20)/b.naturalWidth,(c.height-20)/b.naturalHeight),w=b.naturalWidth*scale,h=b.naturalHeight*scale;ctx.drawImage(b,(c.width-w)/2,(c.height-h)/2,w,h);}
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=ctx.fillStyle='#000';
+ for(const st of pad.strokes){const n=st.length;if(n===1){ctx.beginPath();ctx.arc(st[0].x,st[0].y,st[0].w/2,0,Math.PI*2);ctx.fill();continue;}
+  for(let i=1;i<n;i++){const a=st[i-1],start=i===1?a:mid(st[i-2],a),end=mid(a,st[i]);ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.quadraticCurveTo(a.x,a.y,end.x,end.y);ctx.lineWidth=a.w;ctx.stroke();}
+  const from=mid(st[n-2],st[n-1]);ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(st[n-1].x,st[n-1].y);ctx.lineWidth=st[n-1].w;ctx.stroke();}
+ // Paint everything in the chosen ink color while keeping the stroke shapes.
+ ctx.globalCompositeOperation='source-in';ctx.fillStyle=data.signature.color;ctx.fillRect(0,0,c.width,c.height);ctx.globalCompositeOperation='source-over';}
+function exportDrawn(){if(!pad.canvas?.isConnected)return;data.signature.drawn=pad.strokes.length||pad.base?trimCanvas(pad.canvas):'';}
+function initPad(){const c=$('sig-pad');if(!c)return;pad.canvas=c;
+ if(!pad.strokes.length&&!pad.base&&data.signature.drawn){loadImage(data.signature.drawn).then(img=>{pad.base=img;redrawPad();exportDrawn();preview();save();}).catch(()=>{});}
+ redrawPad();if(pad.strokes.length||pad.base){exportDrawn();}
+ let current=null;
+ const pos=e=>{const r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height};};
+ c.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();c.setPointerCapture(e.pointerId);current=[{...pos(e),w:4.5}];pad.strokes.push(current);redrawPad();});
+ c.addEventListener('pointermove',e=>{if(!current)return;const list=e.getCoalescedEvents?.();for(const ev of list?.length?list:[e]){const p=pos(ev),last=current[current.length-1],dist=Math.hypot(p.x-last.x,p.y-last.y);if(dist<1.5)continue;const target=ev.pointerType==='pen'&&ev.pressure>0?2+6*ev.pressure:Math.max(2.2,Math.min(6.5,7.5-dist*.25));current.push({...p,w:last.w*.6+target*.4});}redrawPad();});
+ const end=()=>{if(!current)return;current=null;exportDrawn();preview();save();};
+ c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+}
+const isoToday=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const formatDate=iso=>iso.split('-').reverse().join('.');
+function signatureHTML(){const s=data.signature;if(s.mode==='none')return '';const img=signatureImage();const placeDate=s.showPlaceDate?[s.place.trim(),formatDate(s.date||isoToday())].filter(Boolean).join(', '):'';const name=data.personal.name?.trim();
+ return `<div class="cv-signature">${placeDate?`<div class="cv-sig-place">${esc(placeDate)}</div>`:''}<div class="cv-sig-box">${img?`<img class="cv-sig-img" src="${esc(img)}" alt="Unterschrift">`:''}</div><div class="cv-signature-line">${s.showName&&name?esc(name):'Unterschrift'}</div></div>`;}
+
+/* ---------- Resume ---------- */
+function month(value){if(!/^\d{4}-\d{2}$/.test(value||''))return '';const [y,m]=value.split('-');return `${m}/${y}`;}
+function renderResume(placeholder=false){
+ const p=data.personal,L=data.layout;const contactLine=[p.email,p.phone].filter(v=>v&&v.trim()).join(' · ');const contact=[contactLine,p.address,p.website,p.birth?`Geboren am ${p.birth.split('-').reverse().join('.')}`:'',p.nationality].filter(v=>v&&v.trim());
+ let html=`<div class="cv-body"><div class="cv-header photo-${L.photoPosition}"><div><div class="cv-kicker">Lebenslauf</div>${p.name?`<h1 class="cv-name">${esc(p.name)}</h1>`:placeholder?'<h1 class="cv-name placeholder">Dein Name</h1>':''}${p.role?`<div class="cv-role">${esc(p.role)}</div>`:''}${contact.length?`<div class="cv-contact">${contact.map(esc).join('<br>')}</div>`:''}</div>${data.photo?`<img class="cv-photo shape-${L.photoShape}" src="${esc(data.photo)}" alt="Bewerbungsfoto">`:''}</div>`;
+ const section=(name,body)=>`<section class="cv-section"><h2>${name}</h2>${body}</section>`;
+ if(p.profile?.trim())html+=section('Profil',`<p class="cv-text">${esc(p.profile)}</p>`);
+ for(const [group,title] of [['experience','Berufserfahrung'],['education','Ausbildung']]){const entries=data[group].filter(e=>Object.values(e).some(v=>v?.trim()));if(entries.length)html+=section(title,entries.map(e=>`<div class="cv-entry"><div class="cv-date">${esc([month(e.start),e.end?month(e.end):e.start?'heute':''].filter(Boolean).join(' – '))}</div><div>${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.organization?`<div class="cv-org">${esc(e.organization)}</div>`:''}${e.description?`<p class="cv-text">${esc(e.description)}</p>`:''}</div></div>`).join(''));}
+ for(const [key,title] of [['technical','Kenntnisse'],['languages','Sprachen'],['certificates','Zertifikate & Weiterbildungen'],['interests','Interessen & Engagement'],['other','Weitere Angaben']])if(data.skills[key]?.trim())html+=section(title,`<div class="cv-list">${esc(data.skills[key])}</div>`);
+ return html+signatureHTML()+'</div>';
+}
+const cssVars=()=>[['--accent',data.accent],['--fs',data.layout.fontSize],['--lh',data.layout.lineHeight],['--sp',data.layout.spacing],['--photo-w',data.layout.photoSize],['--sig-w',data.signature.size]];
+function preview(){const r=$('resume');r.innerHTML=renderResume(true);for(const [k,v] of cssVars())r.style.setProperty(k,String(v));r.querySelectorAll('img').forEach(img=>{if(!img.complete)img.addEventListener('load',layoutPreview,{once:true});});layoutPreview();}
+function layoutPreview(){updatePages();fitPaper();}
+// A4 minus 18 mm margins leaves 261 mm of content per printed page.
+function updatePages(){const r=$('resume'),body=r.querySelector('.cv-body');if(!body)return;r.querySelectorAll('.page-marker').forEach(m=>m.remove());const pageHeight=261*96/25.4;pageCount=Math.max(1,Math.ceil((body.offsetHeight-1)/pageHeight));for(let k=1;k<pageCount;k++){const m=document.createElement('div');m.className='page-marker';m.style.top=`${18+261*k}mm`;m.innerHTML=`<span>Seite ${k+1}</span>`;r.appendChild(m);}showPageInfo();}
+function showPageInfo(){const label=`ca. ${pageCount} ${pageCount===1?'Seite':'Seiten'}`;$('page-info').textContent=label;const lp=$('layout-pages');if(lp)lp.textContent=`Dein Lebenslauf umfasst aktuell ${label}. Kleinere Schrift, weniger Zeilenabstand oder kompaktere Abstände bringen mehr Inhalt auf eine Seite.`;}
+function fitPaper(){const wrap=$('paper-wrap'),paper=$('resume'),scaler=$('paper-scaler');const cs=getComputedStyle(wrap);const available=wrap.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const w=paper.offsetWidth,h=paper.offsetHeight,scale=Math.min(1,available/w);paper.style.transform=scale<1?`scale(${scale})`:'';scaler.style.width=`${w*scale}px`;scaler.style.height=`${h*scale}px`;}
+
+/* ---------- Storage and export ---------- */
+function save(){if(!remember)return;try{localStorage.setItem(KEY,JSON.stringify(data));$('save-status').textContent='Entwurf auf diesem Gerät gespeichert.';}catch{$('save-status').textContent='Speichern nicht möglich (evtl. zu große Bilder). Bitte sichere deinen Lebenslauf als HTML.';}}
+function sanitize(){const L=data.layout,S=data.signature;
+ for(const k of ['fontSize','lineHeight','spacing','photoSize'])L[k]=clamp(L[k],LIMITS[k],LAYOUT_DEFAULT[k]);
+ if(!['square','rounded','round'].includes(L.photoShape))L.photoShape=LAYOUT_DEFAULT.photoShape;
+ if(!['left','right'].includes(L.photoPosition))L.photoPosition=LAYOUT_DEFAULT.photoPosition;
+ if(!SIG_MODES.some(([m])=>m===S.mode))S.mode=SIG_DEFAULT.mode;
+ if(!Object.hasOwn(INKS,S.color))S.color=SIG_DEFAULT.color;
+ S.size=clamp(S.size,LIMITS.size,SIG_DEFAULT.size);
+ for(const k of ['drawn','uploaded'])if(!/^data:image\/png;base64,/.test(S[k]))S[k]='';
+ if(!/^data:image\/(png|jpeg);base64,/.test(S.uploadRaw))S.uploadRaw='';
+ for(const k of ['place','date','font','text'])if(typeof S[k]!=='string')S[k]='';
+ if(S.date&&!/^\d{4}-\d{2}-\d{2}$/.test(S.date))S.date='';
+ for(const k of ['showPlaceDate','showName','removeBg','recolor'])if(typeof S[k]!=='boolean')S[k]=SIG_DEFAULT[k];
+ if(!/^#[0-9a-f]{6}$/i.test(data.accent))data.accent='#245a49';
+ if(!/^data:image\/(png|jpeg|webp);base64,/.test(data.photo))data.photo='';}
+function go(next){step=Math.max(0,Math.min(LAST,next));renderForm();const h=$('form').querySelector('h2');h.setAttribute('tabindex','-1');h.focus();}
+function exportedHTML(){const vars=cssVars().map(([k,v])=>`${k}:${v}`).join(';');return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lebenslauf${data.personal.name?' – '+esc(data.personal.name):''}</title><style>${document.querySelector('style').textContent}\nbody{background:#eef1ec}.paper{margin:24px auto}.export-bar{max-width:210mm;margin:24px auto;padding:0 20px;font-family:Arial,sans-serif}.export-bar p{font-size:13px}@media print{.paper{margin:0}}</style></head><body><div class="export-bar"><button onclick="window.print()">Als PDF speichern / Drucken</button><p>Im Druckdialog „Als PDF speichern“ und A4 wählen. Kopf- und Fußzeilen ausschalten.</p></div><article class="paper" style="${esc(vars)}">${renderResume()}</article></body></html>`;}
+function download(){const url=URL.createObjectURL(new Blob([exportedHTML()],{type:'text/html;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`Lebenslauf${data.personal.name?'_'+data.personal.name.replace(/[^\p{L}\p{N}_-]/gu,'_'):''}.html`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function printResume(){$('resume').innerHTML=renderResume();window.print();preview();}
+
+/* ---------- Events ---------- */
+async function onSignatureChange(key,t){const s=data.signature;
+ if(key==='mode'){if(s.mode==='type'&&!s.font)s.font=scriptFonts()[0];rerender(`#sig-mode-${s.mode}`);}
+ else if(key==='color'){if(pad.strokes.length||pad.base){redrawPad();exportDrawn();}if(s.uploadRaw&&s.recolor)await processUpload();rerender('#s-color');}
+ else if(key==='removeBg'||key==='recolor'){if(s.uploadRaw)await processUpload();rerender(`#${t.id}`);}
+ else if(key==='text'){const text=signatureText()||'Dein Name';$('form').querySelectorAll('.font-sample').forEach(el=>el.textContent=text);}
+}
+$('form').addEventListener('input',async event=>{const t=event.target;
+ if(t.dataset.group){const target=t.dataset.index===undefined?data[t.dataset.group]:data[t.dataset.group][Number(t.dataset.index)];target[t.dataset.key]=t.value;preview();save();return;}
+ if(t.id==='accent'){data.accent=t.value;preview();save();return;}
+ if(!t.dataset.opt)return;
+ const key=t.dataset.opt,value=t.type==='checkbox'?t.checked:t.type==='range'?Number(t.value):t.value;
+ data[t.dataset.store][key]=value;
+ const out=$('o-'+key);if(out)out.textContent=FMT[key](value);
+ if(key==='photoShape'){const thumb=$('form').querySelector('.photo-thumb');if(thumb)thumb.className=`photo-thumb shape-${value}`;}
+ if(t.dataset.store==='signature')await onSignatureChange(key,t);
+ preview();save();});
+$('form').addEventListener('change',async event=>{const t=event.target;if(t.type!=='file'||!t.files[0])return;const file=t.files[0],isPhoto=t.id==='photo';const status=$(isPhoto?'photo-status':'sig-status');
+ if(!IMAGE_TYPES.includes(file.type)||file.size>10*1024*1024){status.textContent='Bitte ein PNG-, JPG- oder WebP-Bild bis 10 MB auswählen.';t.value='';return;}
+ try{const img=await loadImage(await readFile(file));
+  if(isPhoto){data.photo=scaledCanvas(img,600,'#fff').toDataURL('image/jpeg',.88);rerender('#photo');$('photo-status').textContent='Foto hinzugefügt.';}
+  else{const s=data.signature,jpeg=file.type==='image/jpeg';s.uploadRaw=scaledCanvas(img,1200,jpeg?'#fff':null).toDataURL(jpeg?'image/jpeg':'image/png',.9);await processUpload();rerender('#sig-file');$('sig-status').textContent=s.uploaded?'Unterschrift übernommen.':'Auf dem Bild wurde keine Unterschrift erkannt. Versuche es ohne „Hintergrund entfernen“ oder mit einem kontrastreicheren Foto.';}
+  preview();save();}catch{status.textContent='Das Bild konnte nicht gelesen werden.';}});
+$('form').addEventListener('click',event=>{const t=event.target.closest('button');if(!t)return;const s=data.signature;
+ if(t.dataset.add){data[t.dataset.add].push({});renderForm();$('form').querySelector('.entry:last-of-type input')?.focus();save();}
+ if(t.dataset.remove){data[t.dataset.remove].splice(Number(t.dataset.index),1);renderForm();preview();save();}
+ if(t.id==='remove-photo'){data.photo='';rerender('#photo');preview();save();}
+ if(t.id==='sig-undo'){pad.strokes.pop();redrawPad();exportDrawn();preview();save();}
+ if(t.id==='sig-clear'){pad.strokes=[];pad.base=null;s.drawn='';redrawPad();preview();save();}
+ if(t.id==='sig-remove-upload'){s.uploadRaw='';s.uploaded='';rerender('#sig-file');preview();save();}
+ if(t.dataset.font){s.font=t.dataset.font;$('form').querySelectorAll('.font-card').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));preview();save();}
+ if(t.dataset.preset){Object.assign(data.layout,PRESETS[t.dataset.preset]);rerender(`[data-preset="${t.dataset.preset}"]`);preview();save();}
+ if(t.id==='download')download();if(t.id==='print')printResume();});
+$('steps').addEventListener('click',event=>{const t=event.target.closest('[data-step]');if(t)go(Number(t.dataset.step));});
+$('next').onclick=()=>go(step+1);$('skip').onclick=()=>go(step+1);$('back').onclick=()=>go(step-1);$('top-print').onclick=printResume;
+$('remember').onchange=event=>{remember=event.target.checked;if(remember)save();else{try{localStorage.removeItem(KEY);$('save-status').textContent='Entwurf wird nur für diese Sitzung behalten.';}catch{$('save-status').textContent='Gespeicherte Daten konnten nicht entfernt werden. Bitte lösche sie in den Browsereinstellungen.';}}};
+$('reset').onclick=()=>{if(!confirm('Alle Angaben und den gespeicherten Entwurf löschen?'))return;data=fresh();pad.strokes=[];pad.base=null;remember=false;$('remember').checked=false;try{localStorage.removeItem(KEY);$('save-status').textContent='Alle Angaben wurden zurückgesetzt.';}catch{$('save-status').textContent='Bitte gespeicherte Daten zusätzlich in den Browsereinstellungen löschen.';}go(0);preview();};
+
+/* ---------- Start ---------- */
+try{const raw=localStorage.getItem(KEY);if(raw){const stored=JSON.parse(raw);if(stored&&stored.personal&&stored.skills&&Array.isArray(stored.experience)&&Array.isArray(stored.education)){const obj=v=>v&&typeof v==='object'?v:{};data={...fresh(),...stored,layout:{...LAYOUT_DEFAULT,...obj(stored.layout)},signature:{...SIG_DEFAULT,...obj(stored.signature)}};sanitize();remember=true;}}}catch{ /* Storage can be unavailable in private browsing. */ }
+$('remember').checked=remember;if(remember)$('save-status').textContent='Gespeicherten Entwurf wiederhergestellt.';
+new ResizeObserver(fitPaper).observe($('paper-wrap'));
+renderForm();preview();
+</script>
+</body>
+</html>

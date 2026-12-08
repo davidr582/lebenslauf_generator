@@ -1,0 +1,13 @@
+# Exportierte Lebensläufe und persönliche Dateien
+Lebenslauf_*.html
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# System- und Editor-Dateien
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json
